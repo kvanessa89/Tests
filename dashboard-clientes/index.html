@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Dashboard Clientes</title>
+
+  <!-- Google Fonts: Nunito -->
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+  <!-- Bootstrap 4 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
+
+  <style>
+    /* ── SB Admin 2 Core Variables ── */
+    :root {
+      --primary:   #4e73df;
+      --success:   #1cc88a;
+      --info:      #36b9cc;
+      --warning:   #f6c23e;
+      --danger:    #e74a3b;
+      --secondary: #858796;
+      --light:     #f8f9fc;
+      --dark:      #5a5c69;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--light);
+    }
+
+    /* ── Sidebar ── */
+    #wrapper { display: flex; }
+
+    #sidebar-wrapper {
+      min-height: 100vh;
+      width: 14rem;
+      background: linear-gradient(180deg, #4e73df 10%, #224abe 100%);
+      transition: width 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    #sidebar-wrapper.toggled { width: 6.5rem; }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      text-decoration: none;
+    }
+
+    .sidebar-brand-text {
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .05rem;
+    }
+
+    #sidebar-wrapper.toggled .sidebar-brand-text { display: none; }
+
+    .sidebar-divider {
+      border-top: 1px solid rgba(255,255,255,.15);
+      margin: 0 1rem 1rem;
+    }
+
+    .nav-item .nav-link {
+      color: rgba(255,255,255,.8);
+      font-size: .85rem;
+      font-weight: 700;
+      padding: .75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .nav-item .nav-link:hover { color: #fff; }
+    .nav-item .nav-link.active { color: #fff; }
+
+    #sidebar-wrapper.toggled .nav-link span { display: none; }
+
+    /* ── Topbar ── */
+    #page-content-wrapper { flex: 1; min-width: 0; }
+
+    .topbar {
+      height: 4.375rem;
+      background: #fff;
+      box-shadow: 0 0.15rem 1.75rem rgba(58,59,69,.15);
+      display: flex;
+      align-items: center;
+      padding: 0 1.5rem;
+      gap: 1rem;
+    }
+
+    .topbar-divider {
+      width: 0;
+      border-right: 1px solid #e3e6f0;
+      height: 2rem;
+      margin: 0 1rem;
+    }
+
+    .topbar .btn-link { color: var(--secondary); }
+
+    .user-info { display: flex; align-items: center; gap: .5rem; }
+    .user-info img {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .user-name { font-size: .85rem; font-weight: 700; color: var(--dark); }
+
+    /* ── Page Content ── */
+    .page-content { padding: 1.5rem; }
+
+    .page-header {
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .page-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin: 0;
+    }
+
+    /* ── Stats Row ── */
+    .stat-card {
+      border-left: 4px solid;
+      border-radius: .35rem;
+      padding: 1rem 1.25rem;
+      background: #fff;
+      box-shadow: 0 0.15rem 1.75rem rgba(58,59,69,.1);
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card .label {
+      font-size: .65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05rem;
+      margin-bottom: .25rem;
+    }
+
+    .stat-card .value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .stat-card.primary { border-color: var(--primary); }
+    .stat-card.primary .label { color: var(--primary); }
+    .stat-card.success { border-color: var(--success); }
+    .stat-card.success .label { color: var(--success); }
+    .stat-card.info    { border-color: var(--info); }
+    .stat-card.info    .label { color: var(--info); }
+    .stat-card.warning { border-color: var(--warning); }
+    .stat-card.warning .label { color: var(--warning); }
+
+    /* ── Client Cards ── */
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: .05rem;
+      margin-bottom: 1rem;
+    }
+
+    .client-card {
+      background: #fff;
+      border-radius: .35rem;
+      box-shadow: 0 0.15rem 1.75rem rgba(58,59,69,.1);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: transform .12s ease, box-shadow .12s ease;
+      border-top: 4px solid var(--primary);
+      cursor: pointer;
+    }
+
+    .client-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0.5rem 2rem rgba(58,59,69,.2);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .client-card.success { border-color: var(--success); }
+    .client-card.info    { border-color: var(--info); }
+    .client-card.warning { border-color: var(--warning); }
+    .client-card.danger  { border-color: var(--danger); }
+
+    .client-avatar {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .avatar-primary { background: var(--primary); }
+    .avatar-success { background: var(--success); }
+    .avatar-info    { background: var(--info); }
+    .avatar-warning { background: var(--warning); }
+    .avatar-danger  { background: var(--danger); }
+
+    .client-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin: 0 0 .15rem;
+    }
+
+    .client-industry {
+      font-size: .75rem;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .client-meta {
+      border-top: 1px solid #e3e6f0;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .client-meta-item {
+      text-align: center;
+      flex: 1;
+    }
+
+    .client-meta-item + .client-meta-item {
+      border-left: 1px solid #e3e6f0;
+    }
+
+    .client-meta-label {
+      font-size: .65rem;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: .05rem;
+      margin-bottom: .15rem;
+    }
+
+    .client-meta-value {
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .badge-status {
+      font-size: .65rem;
+      padding: .25em .6em;
+      border-radius: 10rem;
+      font-weight: 700;
+    }
+
+    .badge-active   { background: #d4edda; color: #155724; }
+    .badge-prospect { background: #fff3cd; color: #856404; }
+    .badge-inactive { background: #f8d7da; color: #721c24; }
+
+    /* ── Search bar ── */
+    .search-wrapper { position: relative; }
+    .search-wrapper input {
+      border-radius: 10rem;
+      padding-left: 2.5rem;
+      font-size: .85rem;
+      border: 1px solid #d1d3e2;
+    }
+    .search-wrapper .fa-search {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--secondary);
+      font-size: .75rem;
+    }
+
+    /* ── Responsive sidebar toggle ── */
+    @media (max-width: 768px) {
+      #sidebar-wrapper { position: fixed; z-index: 1000; height: 100vh; }
+      #sidebar-wrapper:not(.show) { width: 0; overflow: hidden; }
+      #sidebar-wrapper.show { width: 14rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="wrapper">
+
+  <!-- ════════ SIDEBAR ════════ -->
+  <div id="sidebar-wrapper">
+    <a class="sidebar-brand" href="index.html">
+      <div class="sidebar-brand-icon mr-2">
+        <i class="fas fa-building" style="color:#fff;font-size:1.2rem;"></i>
+      </div>
+      <div class="sidebar-brand-text">CRM Pro</div>
+    </a>
+
+    <hr class="sidebar-divider">
+
+    <ul class="nav flex-column">
+      <li class="nav-item">
+        <a class="nav-link active" href="index.html">
+          <i class="fas fa-fw fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="index.html">
+          <i class="fas fa-fw fa-users"></i>
+          <span>Clientes</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">
+          <i class="fas fa-fw fa-file-contract"></i>
+          <span>Contratos</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">
+          <i class="fas fa-fw fa-chart-bar"></i>
+          <span>Reportes</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">
+          <i class="fas fa-fw fa-cog"></i>
+          <span>Configuración</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <!-- ════════ END SIDEBAR ════════ -->
+
+  <!-- ════════ PAGE CONTENT ════════ -->
+  <div id="page-content-wrapper">
+
+    <!-- Topbar -->
+    <nav class="topbar">
+      <button class="btn btn-link px-0" id="sidebarToggle" title="Colapsar menú">
+        <i class="fas fa-bars fa-fw"></i>
+      </button>
+
+      <div class="ml-auto d-flex align-items-center">
+        <div class="search-wrapper mr-3">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Buscar cliente..." style="width:220px;">
+        </div>
+
+        <div class="topbar-divider"></div>
+
+        <div class="user-info">
+          <div style="width:2rem;height:2rem;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.8rem;">
+            KV
+          </div>
+          <span class="user-name d-none d-md-inline">Admin</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-content">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1>Dashboard Clientes</h1>
+          <p class="text-muted mb-0" style="font-size:.85rem;">
+            <i class="fas fa-calendar-alt mr-1"></i>
+            21 de abril, 2026
+          </p>
+        </div>
+        <button class="btn btn-primary btn-sm">
+          <i class="fas fa-plus mr-1"></i> Nuevo Cliente
+        </button>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="row">
+        <div class="col-xl-3 col-md-6">
+          <div class="stat-card primary d-flex align-items-center justify-content-between">
+            <div>
+              <div class="label">Total Clientes</div>
+              <div class="value">8</div>
+            </div>
+            <i class="fas fa-users fa-2x text-gray-300" style="color:#d1d3e2;"></i>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="stat-card success d-flex align-items-center justify-content-between">
+            <div>
+              <div class="label">Activos</div>
+              <div class="value">5</div>
+            </div>
+            <i class="fas fa-check-circle fa-2x" style="color:#d1d3e2;"></i>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="stat-card info d-flex align-items-center justify-content-between">
+            <div>
+              <div class="label">Prospectos</div>
+              <div class="value">2</div>
+            </div>
+            <i class="fas fa-user-clock fa-2x" style="color:#d1d3e2;"></i>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="stat-card warning d-flex align-items-center justify-content-between">
+            <div>
+              <div class="label">Inactivos</div>
+              <div class="value">1</div>
+            </div>
+            <i class="fas fa-user-times fa-2x" style="color:#d1d3e2;"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client Cards -->
+      <div class="section-title">
+        <i class="fas fa-id-card mr-1"></i> Todos los Clientes
+      </div>
+
+      <div class="row" id="clientsGrid">
+
+        <!-- Acme Corporation -->
+        <div class="col-xl-3 col-lg-4 col-md-6 client-col">
+          <a href="cliente.html?id=1&nombre=Acme+Corporation&industria=Manufactura&status=active&color=primary&inversion=45000&proyectos=3&contacto=Roberto+Sánchez" class="client-card">
+            <div class="d-flex align-items-center mb-3">
+              <div class="client-avatar avatar-primary mr-3">AC</div>
+              <div>
+                <p class="client-name">Acme Corporation</p>
+                <p class="client-industry"><i class="fas fa-industry mr-1"></i>Manufactura</p>
+              </div>
+              <div class="ml-auto">
+                <span class="badge-status badge-active">Activo</span>
+              </div>
+            </div>
+            <div class="client-meta">
+              <div class="client-meta-item">
+                <div class="client-meta-label">Inversión</div>
+                <div class="client-meta-value">$45,000</div>
+              </div>
+              <div class="client-meta-item">
+                <div class="client-meta-label">Proyectos</div>
+                <div class="client-meta-value">3</div>
+              </div>
+              <div class="client-meta-item">
+                <div class="client-meta-label">Desde</div>
+                <div class="client-meta-value">2023</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- TechStart Solutions -->
+        <div class="col-xl-3 col-lg-4 col-md-6 client-col">
+          <a href="cliente.html?id=2&nombre=TechStart+Solutions&industria=Tecnología&status=active&color=success&inversion=128000&proyectos=7&contacto=María+López" class="client-card success">
+            <div class="d-flex align-items-center mb-3">
+              <div class="client-avatar avatar-success mr-3">TS</div>
+              <div>
+                <p class="client-name">TechStart Solutions</p>
+                <p class="client-industry"><i class="fas fa-laptop-code mr-1"></i>Tecnología</p>
+              </div>
+              <div class="ml-auto">
+                <span class="badge-status badge-active">Activo</span>
+              </div>
+            </div>
+            <div class="client-meta">
+              <div class="client-meta-item">
+                <div class="client-meta-label">Inversión</div>
+                <div class="client-meta-value">$128,000</div>
+              </div>
+              <div class="client-meta-item">
+                <div class="client-meta-label">Proyectos</div>
+                <div class="client-meta-value">7</div>
+              </div>
+              <div class="client-meta-item">
+                <div class="client-meta-label">Desde</div>
+                <div class="client-meta-value">2022</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Global Ventures -->
+        <div class="col-xl-3 col-lg-4 col-md-6 client-col">
+          <a href="cliente.html?id=3&nombre=Global+Ventures&industria=Finanzas&status=active&color=info&inversion=210000&proyectos=5&contacto=Carlos+Mendez" class="client-card info">
+            <div class="d-flex align-items-center mb-3">
+              <div class="client-avatar avatar-info mr-3">GV</div>
+              <div>
+                <p class="client-name">Global Ventures</p>
+                <p class="client-industry"><i class="fas fa-chart-line mr-1"></i>Finanzas</p>
+              </div>
+              <div class="ml-auto">
+                <span class="badge-status badge-active">Activo</span>
+              </div>
+            </div>
+            <div class="client-meta">
+              <div class="client-meta-item">
+                <div class="client-meta-label">Inversión</div>
+                <div class="client-meta-value">$210,000</div>
+              </div>
+              <div class="client-meta-item">
+                <div class="client-meta-label">Proyectos</div>
+                <div class="client-meta-value">5</div>
+              </div>
+              <div class="client-meta-item">
+                <div class="client-meta-label">Desde</div>
+                <div class="client-meta-value">2021</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Innovatech S.A. -->
+        <div class="col-xl-3 col-lg-4 col-md-6 client-col">
+          <a href="cliente.html?id=4&nombre=Innovatech+S.A.&industria=Consultoría&status=prospect&color=warning&inversion=18500&proyectos=1&contacto=Ana+Ramírez" class="client-card warning">
+            <div class="d-flex align-items-center mb-3">
+              <div class="client-avatar avatar-warning mr-3">IS</div>
+              <div>
+                <p class="client-name">Innovatech S.A.</p>
+                <p class="client-industry"><i class="fas fa-briefcase mr-1"></i>Consultoría</p>
+              </div>
+              <div class="ml-auto">
+                <span class="badge-status badge-prospect">Prospecto</span>
+              </div>
+            </div>
+            <div class="client-meta">
+              <div class="client-meta-item">
+                <div class="client-meta-label">Inversión</div>
+                <div class="client-meta-value">$18,500</div>
+              </div>
+              <div class="client-meta-item">
+                <div class="client-meta-label">Proyectos</div>
+                <div class="client-meta-value">1</div>
+              </div>
+              <div class="client-meta-item">
+                <div class="client-meta-label">Desde</div>
+                <div class="client-meta-value">2025</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Digital Edge -->
+        <div class="col-xl-3 col-lg-4 col-md-6 client-col">
+          <a href="cliente.html?id=5&nombre=Digital+Edge&industria=Marketing+Digital&status=active&color=primary&inversion=67000&proyectos=4&contacto=Laura+Vega" class="client-card">
+            <div class="d-flex align-items-center mb-3">
+              <div class="client-avatar avatar-primary mr-3">DE</div>
+              <div>
+                <p class="client-name">Digital Edge</p>
+                <p class="client-industry"><i class="fas fa-bullhorn mr-1"></i>Marketing Digital</p>
+              </div>
+              <div class="ml-auto">
+                <span class="badge-status badge-active">Activo</span>
+              </div>
+            </div>
+            <div class="client-meta">
+              <div class="client-meta-item">
+                <div class="client-meta-label">Inversión</div>
+                <div class="client-meta-value">$67,000</div>
+              </div>
+              <div class="client-meta-item">
+                <div class="client-meta-label">Proyectos</div>
+                <div class="client-meta-value">4</div>
+              </div>
+              <div class="client-meta-item">
+                <div class="client-meta-label">Desde</div>
+                <div class="client-meta-value">2023</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- NextGen Partners -->
+        <div class="col-xl-3 col-lg-4 col-md-6 client-col">
+          <a href="cliente.html?id=6&nombre=NextGen+Partners&industria=Logística&status=inactive&color=danger&inversion=9200&proyectos=2&contacto=Diego+Herrera" class="client-card danger">
+            <div class="d-flex align-items-center mb-3">
+              <div class="client-avatar avatar-danger mr-3">NP</div>
+              <div>
+                <p class="client-name">NextGen Partners</p>
+                <p class="client-industry"><i class="fas fa-truck mr-1"></i>Logística</p>
+              </div>
+              <div class="ml-auto">
+                <span class="badge-status badge-inactive">Inactivo</span>
+              </div>
+            </div>
+            <div class="client-meta">
+              <div class="client-meta-item">
+                <div class="client-meta-label">Inversión</div>
+                <div class="client-meta-value">$9,200</div>
+              </div>
+              <div class="client-meta-item">
+                <div class="client-meta-label">Proyectos</div>
+                <div class="client-meta-value">2</div>
+              </div>
+              <div class="client-meta-item">
+                <div class="client-meta-label">Desde</div>
+                <div class="client-meta-value">2024</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Prime Industries -->
+        <div class="col-xl-3 col-lg-4 col-md-6 client-col">
+          <a href="cliente.html?id=7&nombre=Prime+Industries&industria=Retail&status=active&color=success&inversion=95000&proyectos=6&contacto=Patricia+Cruz" class="client-card success">
+            <div class="d-flex align-items-center mb-3">
+              <div class="client-avatar avatar-success mr-3">PI</div>
+              <div>
+                <p class="client-name">Prime Industries</p>
+                <p class="client-industry"><i class="fas fa-store mr-1"></i>Retail</p>
+              </div>
+              <div class="ml-auto">
+                <span class="badge-status badge-active">Activo</span>
+              </div>
+            </div>
+            <div class="client-meta">
+              <div class="client-meta-item">
+                <div class="client-meta-label">Inversión</div>
+                <div class="client-meta-value">$95,000</div>
+              </div>
+              <div class="client-meta-item">
+                <div class="client-meta-label">Proyectos</div>
+                <div class="client-meta-value">6</div>
+              </div>
+              <div class="client-meta-item">
+                <div class="client-meta-label">Desde</div>
+                <div class="client-meta-value">2022</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Synergy Group -->
+        <div class="col-xl-3 col-lg-4 col-md-6 client-col">
+          <a href="cliente.html?id=8&nombre=Synergy+Group&industria=Salud&status=prospect&color=info&inversion=31000&proyectos=2&contacto=Fernando+Ruiz" class="client-card info">
+            <div class="d-flex align-items-center mb-3">
+              <div class="client-avatar avatar-info mr-3">SG</div>
+              <div>
+                <p class="client-name">Synergy Group</p>
+                <p class="client-industry"><i class="fas fa-heartbeat mr-1"></i>Salud</p>
+              </div>
+              <div class="ml-auto">
+                <span class="badge-status badge-prospect">Prospecto</span>
+              </div>
+            </div>
+            <div class="client-meta">
+              <div class="client-meta-item">
+                <div class="client-meta-label">Inversión</div>
+                <div class="client-meta-value">$31,000</div>
+              </div>
+              <div class="client-meta-item">
+                <div class="client-meta-label">Proyectos</div>
+                <div class="client-meta-value">2</div>
+              </div>
+              <div class="client-meta-item">
+                <div class="client-meta-label">Desde</div>
+                <div class="client-meta-value">2025</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+      <!-- END Client Cards -->
+
+    </div>
+    <!-- END Page Content -->
+
+  </div>
+  <!-- END PAGE CONTENT WRAPPER -->
+
+</div>
+<!-- END WRAPPER -->
+
+<!-- jQuery, Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Sidebar toggle
+  document.getElementById('sidebarToggle').addEventListener('click', function () {
+    document.getElementById('sidebar-wrapper').classList.toggle('toggled');
+  });
+
+  // Live search filter
+  document.getElementById('searchInput').addEventListener('input', function () {
+    const query = this.value.toLowerCase();
+    document.querySelectorAll('.client-col').forEach(function (col) {
+      const name = col.querySelector('.client-name').textContent.toLowerCase();
+      const industry = col.querySelector('.client-industry').textContent.toLowerCase();
+      col.style.display = (name.includes(query) || industry.includes(query)) ? '' : 'none';
+    });
+  });
+</script>
+
+</body>
+</html>

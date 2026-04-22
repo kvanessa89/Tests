@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Detalle Cliente</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
+
+  <style>
+    :root {
+      --primary:   #4e73df;
+      --success:   #1cc88a;
+      --info:      #36b9cc;
+      --warning:   #f6c23e;
+      --danger:    #e74a3b;
+      --secondary: #858796;
+      --light:     #f8f9fc;
+      --dark:      #5a5c69;
+    }
+
+    body { font-family: 'Nunito', sans-serif; background-color: var(--light); }
+
+    /* ── Sidebar ── */
+    #wrapper { display: flex; }
+
+    #sidebar-wrapper {
+      min-height: 100vh;
+      width: 14rem;
+      background: linear-gradient(180deg, #4e73df 10%, #224abe 100%);
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      text-decoration: none;
+    }
+
+    .sidebar-brand-text {
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .05rem;
+    }
+
+    .sidebar-divider {
+      border-top: 1px solid rgba(255,255,255,.15);
+      margin: 0 1rem 1rem;
+    }
+
+    .nav-item .nav-link {
+      color: rgba(255,255,255,.8);
+      font-size: .85rem;
+      font-weight: 700;
+      padding: .75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .nav-item .nav-link:hover,
+    .nav-item .nav-link.active { color: #fff; }
+
+    /* ── Topbar ── */
+    #page-content-wrapper { flex: 1; min-width: 0; }
+
+    .topbar {
+      height: 4.375rem;
+      background: #fff;
+      box-shadow: 0 0.15rem 1.75rem rgba(58,59,69,.15);
+      display: flex;
+      align-items: center;
+      padding: 0 1.5rem;
+    }
+
+    .breadcrumb-topbar {
+      font-size: .85rem;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .breadcrumb-topbar a { color: var(--primary); text-decoration: none; }
+    .breadcrumb-topbar a:hover { text-decoration: underline; }
+
+    /* ── Page Content ── */
+    .page-content { padding: 1.5rem; }
+
+    /* ── Hero Card ── */
+    .client-hero {
+      background: #fff;
+      border-radius: .35rem;
+      box-shadow: 0 0.15rem 1.75rem rgba(58,59,69,.1);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .client-hero-banner {
+      height: 8rem;
+      position: relative;
+    }
+
+    .client-hero-banner.primary { background: linear-gradient(135deg, #4e73df, #224abe); }
+    .client-hero-banner.success { background: linear-gradient(135deg, #1cc88a, #13855c); }
+    .client-hero-banner.info    { background: linear-gradient(135deg, #36b9cc, #258391); }
+    .client-hero-banner.warning { background: linear-gradient(135deg, #f6c23e, #dda20a); }
+    .client-hero-banner.danger  { background: linear-gradient(135deg, #e74a3b, #be2617); }
+
+    .client-hero-avatar {
+      position: absolute;
+      bottom: -2rem;
+      left: 1.5rem;
+      width: 5rem;
+      height: 5rem;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .avatar-primary { background: var(--primary); }
+    .avatar-success { background: var(--success); }
+    .avatar-info    { background: var(--info); }
+    .avatar-warning { background: var(--warning); }
+    .avatar-danger  { background: var(--danger); }
+
+    .client-hero-body {
+      padding: 3rem 1.5rem 1.5rem;
+    }
+
+    .client-hero-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: .25rem;
+    }
+
+    .client-hero-meta {
+      font-size: .85rem;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .client-hero-meta span { display: flex; align-items: center; gap: .35rem; }
+
+    /* ── KPI mini cards ── */
+    .kpi-card {
+      background: #fff;
+      border-radius: .35rem;
+      box-shadow: 0 0.15rem 1.75rem rgba(58,59,69,.1);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid;
+    }
+
+    .kpi-card.primary { border-color: var(--primary); }
+    .kpi-card.success { border-color: var(--success); }
+    .kpi-card.info    { border-color: var(--info); }
+    .kpi-card.warning { border-color: var(--warning); }
+
+    .kpi-label {
+      font-size: .65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05rem;
+      margin-bottom: .25rem;
+    }
+
+    .kpi-card.primary .kpi-label { color: var(--primary); }
+    .kpi-card.success .kpi-label { color: var(--success); }
+    .kpi-card.info    .kpi-label { color: var(--info); }
+    .kpi-card.warning .kpi-label { color: var(--warning); }
+
+    .kpi-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    /* ── Section card ── */
+    .section-card {
+      background: #fff;
+      border-radius: .35rem;
+      box-shadow: 0 0.15rem 1.75rem rgba(58,59,69,.1);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-card-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid #e3e6f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-card-title {
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: .05rem;
+      margin: 0;
+    }
+
+    .section-card-body { padding: 1.25rem; }
+
+    /* ── Table ── */
+    .table-projects th {
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05rem;
+      color: var(--secondary);
+      border-top: none;
+    }
+
+    .table-projects td { vertical-align: middle; font-size: .85rem; }
+
+    .progress-bar-primary { background-color: var(--primary); }
+    .progress-bar-success { background-color: var(--success); }
+    .progress-bar-info    { background-color: var(--info); }
+    .progress-bar-warning { background-color: var(--warning); }
+
+    /* ── Badge status ── */
+    .badge-status {
+      font-size: .65rem;
+      padding: .25em .6em;
+      border-radius: 10rem;
+      font-weight: 700;
+    }
+
+    .badge-active   { background: #d4edda; color: #155724; }
+    .badge-prospect { background: #fff3cd; color: #856404; }
+    .badge-inactive { background: #f8d7da; color: #721c24; }
+    .badge-done     { background: #cce5ff; color: #004085; }
+
+    /* ── Contact info ── */
+    .contact-row {
+      display: flex;
+      align-items: center;
+      padding: .75rem 0;
+      border-bottom: 1px solid #e3e6f0;
+      font-size: .85rem;
+    }
+
+    .contact-row:last-child { border-bottom: none; }
+    .contact-row .icon { width: 2rem; color: var(--secondary); }
+    .contact-row .label { color: var(--secondary); width: 6rem; }
+    .contact-row .value { font-weight: 600; color: var(--dark); }
+
+    /* ── Activity timeline ── */
+    .timeline { position: relative; padding-left: 2rem; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: .75rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #e3e6f0;
+    }
+
+    .timeline-item { position: relative; padding-bottom: 1.25rem; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2rem;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .6rem;
+      color: #fff;
+    }
+
+    .timeline-dot.primary { background: var(--primary); }
+    .timeline-dot.success { background: var(--success); }
+    .timeline-dot.warning { background: var(--warning); }
+
+    .timeline-date { font-size: .7rem; color: var(--secondary); margin-bottom: .15rem; }
+    .timeline-text { font-size: .85rem; color: var(--dark); }
+  </style>
+</head>
+
+<body>
+
+<div id="wrapper">
+
+  <!-- ════════ SIDEBAR ════════ -->
+  <div id="sidebar-wrapper">
+    <a class="sidebar-brand" href="index.html">
+      <div class="mr-2">
+        <i class="fas fa-building" style="color:#fff;font-size:1.2rem;"></i>
+      </div>
+      <div class="sidebar-brand-text">CRM Pro</div>
+    </a>
+
+    <hr class="sidebar-divider">
+
+    <ul class="nav flex-column">
+      <li class="nav-item">
+        <a class="nav-link" href="index.html">
+          <i class="fas fa-fw fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link active" href="index.html">
+          <i class="fas fa-fw fa-users"></i>
+          <span>Clientes</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">
+          <i class="fas fa-fw fa-file-contract"></i>
+          <span>Contratos</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">
+          <i class="fas fa-fw fa-chart-bar"></i>
+          <span>Reportes</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">
+          <i class="fas fa-fw fa-cog"></i>
+          <span>Configuración</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <!-- END SIDEBAR -->
+
+  <!-- ════════ PAGE CONTENT ════════ -->
+  <div id="page-content-wrapper">
+
+    <!-- Topbar -->
+    <nav class="topbar">
+      <nav class="breadcrumb-topbar" aria-label="breadcrumb">
+        <a href="index.html"><i class="fas fa-home mr-1"></i>Dashboard</a>
+        <span class="mx-2">/</span>
+        <a href="index.html">Clientes</a>
+        <span class="mx-2">/</span>
+        <span id="breadcrumb-name" style="color:var(--dark);font-weight:700;">—</span>
+      </nav>
+
+      <div class="ml-auto d-flex align-items-center">
+        <div style="width:2rem;height:2rem;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.8rem;">
+          KV
+        </div>
+        <span class="ml-2 d-none d-md-inline" style="font-size:.85rem;font-weight:700;color:var(--dark);">Admin</span>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-content">
+
+      <!-- Back button -->
+      <a href="index.html" class="btn btn-sm btn-light mb-3 shadow-sm">
+        <i class="fas fa-arrow-left mr-1"></i> Volver al Dashboard
+      </a>
+
+      <!-- Hero Card -->
+      <div class="client-hero">
+        <div class="client-hero-banner" id="heroBanner">
+          <div class="client-hero-avatar" id="heroAvatar"></div>
+        </div>
+        <div class="client-hero-body">
+          <div class="d-flex align-items-start justify-content-between flex-wrap">
+            <div>
+              <div class="client-hero-name" id="heroName">—</div>
+              <div class="client-hero-meta">
+                <span><i class="fas fa-industry"></i> <span id="heroIndustria">—</span></span>
+                <span><i class="fas fa-user-tie"></i> <span id="heroContacto">—</span></span>
+                <span id="heroBadge"></span>
+              </div>
+            </div>
+            <div class="d-flex gap-2 mt-2 mt-md-0" style="gap:.5rem;">
+              <button class="btn btn-outline-primary btn-sm"><i class="fas fa-edit mr-1"></i>Editar</button>
+              <button class="btn btn-primary btn-sm"><i class="fas fa-plus mr-1"></i>Nuevo Proyecto</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Row -->
+      <div class="row">
+        <div class="col-md-3 col-6">
+          <div class="kpi-card primary d-flex justify-content-between align-items-center">
+            <div>
+              <div class="kpi-label">Inversión Total</div>
+              <div class="kpi-value" id="kpiInversion">—</div>
+            </div>
+            <i class="fas fa-dollar-sign fa-2x" style="color:#d1d3e2;"></i>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="kpi-card success d-flex justify-content-between align-items-center">
+            <div>
+              <div class="kpi-label">Proyectos</div>
+              <div class="kpi-value" id="kpiProyectos">—</div>
+            </div>
+            <i class="fas fa-project-diagram fa-2x" style="color:#d1d3e2;"></i>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="kpi-card info d-flex justify-content-between align-items-center">
+            <div>
+              <div class="kpi-label">Satisfacción</div>
+              <div class="kpi-value">92%</div>
+            </div>
+            <i class="fas fa-smile fa-2x" style="color:#d1d3e2;"></i>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="kpi-card warning d-flex justify-content-between align-items-center">
+            <div>
+              <div class="kpi-label">Tickets Abiertos</div>
+              <div class="kpi-value">2</div>
+            </div>
+            <i class="fas fa-ticket-alt fa-2x" style="color:#d1d3e2;"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+
+        <!-- Projects Table -->
+        <div class="col-lg-8">
+          <div class="section-card">
+            <div class="section-card-header">
+              <h6 class="section-card-title"><i class="fas fa-project-diagram mr-1"></i>Proyectos</h6>
+              <button class="btn btn-primary btn-sm"><i class="fas fa-plus mr-1"></i>Agregar</button>
+            </div>
+            <div class="section-card-body p-0">
+              <table class="table table-projects mb-0" id="projectsTable">
+                <thead>
+                  <tr>
+                    <th class="pl-3">Proyecto</th>
+                    <th>Estado</th>
+                    <th>Progreso</th>
+                    <th>Fecha</th>
+                  </tr>
+                </thead>
+                <tbody id="projectsTbody">
+                  <!-- injected by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div class="col-lg-4">
+
+          <!-- Contact Info -->
+          <div class="section-card">
+            <div class="section-card-header">
+              <h6 class="section-card-title"><i class="fas fa-address-card mr-1"></i>Información de Contacto</h6>
+            </div>
+            <div class="section-card-body">
+              <div class="contact-row">
+                <div class="icon"><i class="fas fa-user"></i></div>
+                <div class="label">Contacto</div>
+                <div class="value" id="contactNombre">—</div>
+              </div>
+              <div class="contact-row">
+                <div class="icon"><i class="fas fa-envelope"></i></div>
+                <div class="label">Email</div>
+                <div class="value" id="contactEmail">—</div>
+              </div>
+              <div class="contact-row">
+                <div class="icon"><i class="fas fa-phone"></i></div>
+                <div class="label">Teléfono</div>
+                <div class="value">+52 55 1234 5678</div>
+              </div>
+              <div class="contact-row">
+                <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="label">Ciudad</div>
+                <div class="value">Ciudad de México</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity -->
+          <div class="section-card">
+            <div class="section-card-header">
+              <h6 class="section-card-title"><i class="fas fa-history mr-1"></i>Actividad Reciente</h6>
+            </div>
+            <div class="section-card-body">
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-dot primary"><i class="fas fa-check"></i></div>
+                  <div class="timeline-date">Hace 2 días</div>
+                  <div class="timeline-text">Reunión de seguimiento completada.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot success"><i class="fas fa-file-alt"></i></div>
+                  <div class="timeline-date">Hace 1 semana</div>
+                  <div class="timeline-text">Propuesta enviada y aprobada.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot warning"><i class="fas fa-exclamation"></i></div>
+                  <div class="timeline-date">Hace 2 semanas</div>
+                  <div class="timeline-text">Ticket de soporte abierto #4521.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+    <!-- END Page Content -->
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Parse URL params
+  const params = new URLSearchParams(window.location.search);
+  const nombre    = params.get('nombre')    || 'Cliente';
+  const industria = params.get('industria') || '—';
+  const status    = params.get('status')    || 'active';
+  const color     = params.get('color')     || 'primary';
+  const inversion = params.get('inversion') || '0';
+  const proyectos = parseInt(params.get('proyectos') || '0', 10);
+  const contacto  = params.get('contacto')  || '—';
+
+  // Initials
+  const initials = nombre.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+
+  // Breadcrumb & title
+  document.getElementById('breadcrumb-name').textContent = nombre;
+  document.title = nombre + ' — CRM Pro';
+
+  // Hero banner & avatar
+  document.getElementById('heroBanner').classList.add(color);
+  const avatarEl = document.getElementById('heroAvatar');
+  avatarEl.classList.add('avatar-' + color);
+  avatarEl.textContent = initials;
+
+  // Hero info
+  document.getElementById('heroName').textContent = nombre;
+  document.getElementById('heroIndustria').textContent = industria;
+  document.getElementById('heroContacto').textContent = contacto;
+
+  // Status badge
+  const badgeMap = {
+    active:   '<span class="badge-status badge-active">Activo</span>',
+    prospect: '<span class="badge-status badge-prospect">Prospecto</span>',
+    inactive: '<span class="badge-status badge-inactive">Inactivo</span>'
+  };
+  document.getElementById('heroBadge').innerHTML = badgeMap[status] || '';
+
+  // KPIs
+  document.getElementById('kpiInversion').textContent =
+    '$' + parseInt(inversion, 10).toLocaleString('es-MX');
+  document.getElementById('kpiProyectos').textContent = proyectos;
+
+  // Contact
+  document.getElementById('contactNombre').textContent = contacto;
+  const emailUser = contacto.toLowerCase().replace(/\s+/g, '.').replace(/[áéíóú]/g, c =>
+    ({á:'a',é:'e',í:'i',ó:'o',ú:'u'})[c] || c);
+  document.getElementById('contactEmail').textContent = emailUser + '@empresa.com';
+
+  // Projects (generated from count)
+  const projectTemplates = [
+    { name: 'Implementación ERP',          status: 'active',   progress: 68,  date: 'Mar 2026',  bar: 'primary' },
+    { name: 'Rediseño de Sitio Web',       status: 'done',     progress: 100, date: 'Ene 2026',  bar: 'success' },
+    { name: 'Campaña de Marketing Q2',     status: 'active',   progress: 45,  date: 'Jun 2026',  bar: 'info' },
+    { name: 'Auditoría de Seguridad',      status: 'active',   progress: 30,  date: 'May 2026',  bar: 'warning' },
+    { name: 'Migración a la Nube',         status: 'active',   progress: 80,  date: 'Abr 2026',  bar: 'primary' },
+    { name: 'App Móvil Clientes',          status: 'done',     progress: 100, date: 'Dic 2025',  bar: 'success' },
+    { name: 'Integración Pasarela de Pago',status: 'active',   progress: 55,  date: 'Jul 2026',  bar: 'info' },
+  ];
+
+  const statusLabel = { active: 'En curso', done: 'Completado', prospect: 'Pendiente' };
+  const statusBadge = { active: 'badge-active', done: 'badge-done', prospect: 'badge-prospect' };
+
+  const tbody = document.getElementById('projectsTbody');
+  const count = Math.min(proyectos, projectTemplates.length);
+
+  for (let i = 0; i < count; i++) {
+    const p = projectTemplates[i];
+    tbody.innerHTML += `
+      <tr>
+        <td class="pl-3 font-weight-bold" style="font-size:.85rem;">${p.name}</td>
+        <td><span class="badge-status ${statusBadge[p.status]}">${statusLabel[p.status]}</span></td>
+        <td style="min-width:120px;">
+          <div class="progress" style="height:6px;border-radius:3px;">
+            <div class="progress-bar progress-bar-${p.bar}" style="width:${p.progress}%;"></div>
+          </div>
+          <small class="text-muted">${p.progress}%</small>
+        </td>
+        <td style="font-size:.8rem;color:var(--secondary);">${p.date}</td>
+      </tr>`;
+  }
+
+  if (count === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">Sin proyectos registrados.</td></tr>';
+  }
+</script>
+
+</body>
+</html>
